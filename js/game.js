@@ -21,7 +21,7 @@
       open: `${ASSET_BASE}/backgrounds/night_bg.png`,
     },
     equipment: {
-      sink: `${ASSET_BASE}/equipment/sink_front.png`,
+      sink: `${ASSET_BASE}/equipment/sink_front_v2.png`,
       doma: `${ASSET_BASE}/equipment/doma_front.png`,
       firehall: `${ASSET_BASE}/equipment/firehall_front.png`,
       grill: `${ASSET_BASE}/equipment/grill_front.png`,
@@ -50,20 +50,16 @@
   const equipmentLayout = [
     {
       key: "sink",
-      x: 444,
-      y: 394,
-      width: 174,
-      height: 190,
-      crop: { sx: 149, sy: 131, sw: 956, sh: 941 },
-      tone: {
-        prep: "brightness(0.92) saturate(0.86) sepia(0.06)",
-        open: "brightness(0.62) saturate(0.76) sepia(0.14)",
-      },
+      x: 473,
+      y: 299,
+      width: 145,
+      height: 201,
+      crop: { sx: 302, sy: 146, sw: 649, sh: 901 },
     },
     {
       key: "doma",
       x: 618,
-      y: 413,
+      y: 323,
       width: 156,
       height: 177,
       crop: { sx: 259, sy: 210, sw: 736, sh: 834 },
@@ -71,7 +67,7 @@
     {
       key: "firehall",
       x: 774,
-      y: 400,
+      y: 310,
       width: 178,
       height: 190,
       crop: { sx: 216, sy: 187, sw: 821, sh: 870 },
@@ -79,7 +75,7 @@
     {
       key: "grill",
       x: 952,
-      y: 400,
+      y: 310,
       width: 174,
       height: 190,
       crop: { sx: 195, sy: 145, sw: 864, sh: 943 },
@@ -87,7 +83,7 @@
     {
       key: "frier",
       x: 1126,
-      y: 389,
+      y: 299,
       width: 93,
       height: 201,
       crop: { sx: 232, sy: 119, sw: 557, sh: 1216 },
@@ -100,9 +96,9 @@
    * Keep these regions visually open until their UI is implemented.
    */
   const equipmentWallLine = {
-    left: 436,
+    left: 465,
     right: 1227,
-    floorY: 590,
+    floorY: 500,
   };
 
   const images = {
@@ -292,14 +288,21 @@
           : "rgba(74, 42, 20, 0.34)";
       ctx.shadowBlur = state.phase === "open" ? 10 : 6;
       ctx.shadowOffsetY = 5;
+
+      const rotation = ((item.rotation || 0) * Math.PI) / 180;
+      if (rotation) {
+        ctx.translate(item.x + item.width / 2, item.y + item.height / 2);
+        ctx.rotate(rotation);
+      }
+
       ctx.drawImage(
         image,
         c.sx,
         c.sy,
         c.sw,
         c.sh,
-        item.x,
-        item.y,
+        rotation ? -item.width / 2 : item.x,
+        rotation ? -item.height / 2 : item.y,
         item.width,
         item.height
       );
