@@ -21,11 +21,11 @@
       open: `${ASSET_BASE}/backgrounds/night_bg.png`,
     },
     equipment: {
-      sink: `${ASSET_BASE}/equipment/sink.png`,
-      doma: `${ASSET_BASE}/equipment/doma.png`,
-      firehall: `${ASSET_BASE}/equipment/firehall.png`,
-      grill: `${ASSET_BASE}/equipment/grill.png`,
-      frier: `${ASSET_BASE}/equipment/frier.png`,
+      sink: `${ASSET_BASE}/equipment/sink_front.png`,
+      doma: `${ASSET_BASE}/equipment/doma_front.png`,
+      firehall: `${ASSET_BASE}/equipment/firehall_front.png`,
+      grill: `${ASSET_BASE}/equipment/grill_front.png`,
+      frier: `${ASSET_BASE}/equipment/frier_front.png`,
     },
     character: {
       front: [1, 2, 3].map((n) => `${ASSET_BASE}/character/breath/front_${n}.png`),
@@ -50,45 +50,56 @@
   const equipmentLayout = [
     {
       key: "sink",
-      x: 286,
-      y: 333,
-      width: 244,
-      height: 272,
-      crop: { sx: 223, sy: 160, sw: 803, sh: 896 },
+      x: 330,
+      y: 355,
+      width: 239,
+      height: 235,
+      crop: { sx: 149, sy: 131, sw: 956, sh: 941 },
     },
     {
       key: "doma",
-      x: 502,
-      y: 351,
-      width: 224,
-      height: 245,
-      crop: { sx: 272, sy: 247, sw: 702, sh: 767 },
+      x: 569,
+      y: 370,
+      width: 194,
+      height: 220,
+      crop: { sx: 259, sy: 210, sw: 736, sh: 834 },
     },
     {
       key: "firehall",
-      x: 704,
-      y: 326,
-      width: 249,
-      height: 266,
-      crop: { sx: 198, sy: 229, sw: 869, sh: 815 },
+      x: 763,
+      y: 355,
+      width: 222,
+      height: 235,
+      crop: { sx: 216, sy: 187, sw: 821, sh: 870 },
     },
     {
       key: "grill",
-      x: 924,
-      y: 322,
-      width: 238,
-      height: 274,
-      crop: { sx: 248, sy: 209, sw: 776, sh: 840 },
+      x: 985,
+      y: 355,
+      width: 215,
+      height: 235,
+      crop: { sx: 195, sy: 145, sw: 864, sh: 943 },
     },
     {
       key: "frier",
-      x: 1146,
-      y: 306,
-      width: 184,
-      height: 302,
-      crop: { sx: 345, sy: 82, sw: 564, sh: 1040 },
+      x: 1200,
+      y: 340,
+      width: 115,
+      height: 250,
+      crop: { sx: 232, sy: 119, sw: 557, sh: 1216 },
     },
   ];
+
+  /*
+   * Future UI safe areas from the reference layout:
+   * top 170px, left 250px, right 280px.
+   * Keep these regions visually open until their UI is implemented.
+   */
+  const equipmentWallLine = {
+    left: 322,
+    right: 1323,
+    floorY: 590,
+  };
 
   const images = {
     backgrounds: {},
@@ -237,9 +248,43 @@
   }
 
   function drawEquipment() {
+    ctx.save();
+    ctx.filter =
+      state.phase === "open"
+        ? "brightness(0.66) saturate(0.82) sepia(0.12)"
+        : "brightness(1.04) saturate(0.96)";
+
+    ctx.save();
+    ctx.filter = "none";
+    const contactShadow = ctx.createLinearGradient(
+      0,
+      equipmentWallLine.floorY - 18,
+      0,
+      equipmentWallLine.floorY + 14
+    );
+    contactShadow.addColorStop(0, "rgba(26, 15, 9, 0)");
+    contactShadow.addColorStop(0.55, "rgba(26, 15, 9, 0.2)");
+    contactShadow.addColorStop(1, "rgba(26, 15, 9, 0)");
+    ctx.fillStyle = contactShadow;
+    ctx.fillRect(
+      equipmentWallLine.left,
+      equipmentWallLine.floorY - 18,
+      equipmentWallLine.right - equipmentWallLine.left,
+      32
+    );
+    ctx.restore();
+
     equipmentLayout.forEach((item) => {
       const image = images.equipment[item.key];
       const c = item.crop;
+
+      ctx.save();
+      ctx.shadowColor =
+        state.phase === "open"
+          ? "rgba(0, 0, 0, 0.72)"
+          : "rgba(74, 42, 20, 0.34)";
+      ctx.shadowBlur = state.phase === "open" ? 10 : 6;
+      ctx.shadowOffsetY = 5;
       ctx.drawImage(
         image,
         c.sx,
@@ -251,7 +296,42 @@
         item.width,
         item.height
       );
+      ctx.restore();
     });
+
+    ctx.restore();
+  }
+
+  function drawSceneLighting() {
+    ctx.save();
+
+    if (state.phase === "prep") {
+      const daylight = ctx.createLinearGradient(420, 260, 1080, 700);
+      daylight.addColorStop(0, "rgba(255, 244, 207, 0.08)");
+      daylight.addColorStop(0.52, "rgba(255, 229, 166, 0.045)");
+      daylight.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = daylight;
+      ctx.fillRect(250, 270, 1150, 450);
+    } else {
+      ctx.fillStyle = "rgba(8, 12, 24, 0.16)";
+      ctx.fillRect(0, 275, VIEW_WIDTH, VIEW_HEIGHT - 275);
+
+      const leftLamp = ctx.createRadialGradient(290, 120, 0, 290, 120, 285);
+      leftLamp.addColorStop(0, "rgba(255, 176, 62, 0.16)");
+      leftLamp.addColorStop(0.45, "rgba(255, 142, 40, 0.06)");
+      leftLamp.addColorStop(1, "rgba(255, 122, 28, 0)");
+      ctx.fillStyle = leftLamp;
+      ctx.fillRect(0, 0, 620, 520);
+
+      const rightLamp = ctx.createRadialGradient(1380, 120, 0, 1380, 120, 285);
+      rightLamp.addColorStop(0, "rgba(255, 176, 62, 0.16)");
+      rightLamp.addColorStop(0.45, "rgba(255, 142, 40, 0.06)");
+      rightLamp.addColorStop(1, "rgba(255, 122, 28, 0)");
+      ctx.fillStyle = rightLamp;
+      ctx.fillRect(1050, 0, 622, 520);
+    }
+
+    ctx.restore();
   }
 
   function drawCharacterShadow() {
@@ -303,6 +383,7 @@
     drawBackground();
     drawEquipment();
     drawCharacter();
+    drawSceneLighting();
   }
 
   function frame(now) {
