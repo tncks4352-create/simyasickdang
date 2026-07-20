@@ -1,0 +1,186 @@
+:root {
+  color-scheme: dark;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  background: #0d0907;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-width: 320px;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 20%, #2b1c12 0, #120d09 52%, #080605 100%);
+}
+
+button,
+kbd {
+  font: inherit;
+}
+
+#game-shell {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+#game-frame {
+  position: relative;
+  width: min(100%, calc(100vh * 1.77683));
+  aspect-ratio: 1672 / 941;
+  overflow: hidden;
+  border: 2px solid #6d4a26;
+  border-radius: 8px;
+  background: #15100c;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 2px rgba(255, 211, 128, 0.08);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.phase-ui,
+.control-ui,
+#phase-button {
+  position: absolute;
+  z-index: 5;
+  border: 2px solid #bb7a2e;
+  background: rgba(24, 17, 12, 0.92);
+  color: #f8d28a;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 218, 147, 0.08),
+    0 5px 14px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(3px);
+}
+
+.phase-ui {
+  top: 2.4%;
+  left: 2.2%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 132px;
+  padding: 10px 14px;
+  border-radius: 7px;
+  font-size: clamp(13px, 1.25vw, 20px);
+}
+
+.phase-dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+  background: #ffd267;
+  box-shadow: 0 0 10px #ffbd42;
+}
+
+body[data-phase="open"] .phase-dot {
+  background: #e75d47;
+  box-shadow: 0 0 10px #e75d47;
+}
+
+.control-ui {
+  left: 2.2%;
+  bottom: 2.8%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: clamp(11px, 0.95vw, 15px);
+  color: #e8cfaa;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 25px;
+  padding: 2px 5px;
+  border: 1px solid #9b6a31;
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  background: #332419;
+  color: #ffe1a2;
+  text-align: center;
+}
+
+#phase-button {
+  right: 2.2%;
+  bottom: 2.8%;
+  min-width: clamp(130px, 12vw, 200px);
+  padding: clamp(10px, 1.2vw, 17px) clamp(16px, 1.7vw, 28px);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 900;
+  font-size: clamp(15px, 1.45vw, 23px);
+  letter-spacing: 0.04em;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+#phase-button:hover {
+  filter: brightness(1.12);
+}
+
+#phase-button:active {
+  transform: translateY(2px);
+}
+
+#phase-button:focus-visible {
+  outline: 3px solid #fff3bd;
+  outline-offset: 3px;
+}
+
+#loading-screen,
+#error-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+  background: #100b08;
+  color: #f4d59d;
+}
+
+#loading-screen strong,
+#error-screen strong {
+  font-size: clamp(18px, 2vw, 30px);
+}
+
+#loading-screen span,
+#error-screen span {
+  color: #bda783;
+  font-size: clamp(12px, 1vw, 16px);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 680px) {
+  #game-shell {
+    padding: 0;
+  }
+
+  #game-frame {
+    width: 100%;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .control-ui {
+    display: none;
+  }
+}

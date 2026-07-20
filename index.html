@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#17100b" />
+  <title>심야식당 프로토타입</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main id="game-shell" aria-label="심야식당 프로토타입">
+    <div id="game-frame">
+      <canvas id="game-canvas" width="1672" height="941"></canvas>
+
+      <section class="phase-ui" aria-live="polite">
+        <span class="phase-dot" aria-hidden="true"></span>
+        <strong id="phase-label">운영 준비</strong>
+      </section>
+
+      <section class="control-ui">
+        <span><kbd>WASD</kbd> / <kbd>방향키</kbd> 이동</span>
+      </section>
+
+      <button id="phase-button" type="button">영업 시작</button>
+
+      <div id="loading-screen">
+        <strong>에셋 불러오는 중</strong>
+        <span id="loading-detail">0 / 19</span>
+      </div>
+
+      <div id="error-screen" hidden>
+        <strong>에셋을 불러오지 못했습니다.</strong>
+        <span>README.md의 폴더 경로와 파일명을 확인하세요.</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="./js/game.js"></script>
+</body>
+</html>
